@@ -1,10 +1,77 @@
-/* Make canvas full-screen and remove margin */
-body {
+/* Basic layout */
+html,body {
+  height: 100%;
   margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(#9bd0ff, #ffffff 40%);
   overflow: hidden;
-  background: #111; /* fallback background */
 }
 
-canvas {
+/* Canvas fills screen */
+canvas#scene {
   display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* UI overlay */
+#ui {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* Instruction bar */
+#instructions {
+  pointer-events: auto;
+  background: rgba(10,10,10,0.55);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin: 12px;
+  display: inline-block;
+  font-size: 14px;
+  backdrop-filter: blur(4px);
+}
+
+/* Popup */
+#popup {
+  pointer-events: auto;
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  width: 320px;
+  background: rgba(255,255,255,0.96);
+  color: #111;
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 8px 28px rgba(20,20,20,0.28);
+  transform-origin: top right;
+  transition: transform 0.24s ease, opacity 0.24s ease;
+  opacity: 1;
+  z-index: 10;
+}
+
+#popup.hidden { opacity: 0; transform: translateY(-6px) scale(0.98); pointer-events: none; }
+
+#popup h2 { margin: 0 0 6px 0; font-size: 18px; }
+#popup p { margin: 6px 0; font-size: 14px; color: #333; }
+#popup a { color: #0b63ff; text-decoration: none; }
+
+#closePopup {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* mobile friendly */
+@media (max-width: 520px) {
+  #popup { width: calc(100% - 36px); left: 18px; right: 18px; top: 14px; }
+  #instructions { font-size: 12px; }
 }

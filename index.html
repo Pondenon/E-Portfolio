@@ -2,11 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>3D Model Viewer</title>
-  <link rel="stylesheet" href="style.css">
+  <title>3D E-Portfolio</title>
+  <style>
+    body { 
+      margin: 0; 
+      overflow: hidden; 
+      background-color: #000;
+    }
+    canvas { display: block; }
+    div { 
+      pointer-events: none; 
+      position: absolute; 
+      font-family: sans-serif;
+    }
+  </style>
 </head>
 <body>
-  <!-- Link your main JS module -->
+  <!-- No need to create the canvas manually -->
   <script type="module" src="script.js"></script>
 </body>
 </html>
